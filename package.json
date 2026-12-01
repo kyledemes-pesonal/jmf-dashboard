@@ -1,0 +1,8 @@
+{
+  "name": "jmf-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Jeffrey Modell Foundation in OpenAlex: research connected to JMF, the Jeffrey Modell Centers, 40 years of history and the funding landscape.",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

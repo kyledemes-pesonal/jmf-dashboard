@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JMF in OpenAlex</title>
+<meta name="description" content="Research linked to the Jeffrey Modell Foundation, from OpenAlex: publications, Jeffrey Modell Centers, 40 years of history and the funding landscape in primary immunodeficiency.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <button class="themebtn" id="themebtn" type="button">Dark mode</button>
+    <span class="draft" id="draft">First version for discussion</span>
+    <h1>Jeffrey Modell Foundation in OpenAlex</h1>
+    <p class="lede">Research connected to JMF since 1987: how JMF shows up in the literature, what that research covers and where it happens, the Jeffrey Modell Centers, and who else funds primary immunodeficiency research.</p>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap" role="tablist">
+    <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button role="tab" data-tab="connections" aria-selected="false">How JMF shows up</button>
+    <button role="tab" data-tab="centers" aria-selected="false">Jeffrey Modell Centers</button>
+    <button role="tab" data-tab="history" aria-selected="false">40 years</button>
+    <button role="tab" data-tab="landscape" aria-selected="false">Funding landscape</button>
+    <button role="tab" data-tab="about" aria-selected="false">About the data</button>
+  </div>
+</nav>
+<main class="wrap">
+  <div class="filters" id="filters">
+    <span class="lab">Include works where JMF is</span>
+    <div class="chips" id="connchips"></div>
+    <span class="lab">Years</span>
+    <span><select id="y0"></select> to <select id="y1"></select></span>
+  </div>
+
+  <section class="tab on" id="tab-overview"></section>
+  <section class="tab" id="tab-connections"></section>
+  <section class="tab" id="tab-centers"></section>
+  <section class="tab" id="tab-history"></section>
+  <section class="tab" id="tab-landscape"></section>
+  <section class="tab" id="tab-about"></section>
+</main>
+<footer>
+  <div class="wrap">
+    Data from <a href="https://openalex.org">OpenAlex</a>, the open catalogue of the world's research (CC0). <span id="gen"></span>
+  </div>
+</footer>
+<div id="tip" role="tooltip"></div>
+<script src="data/jmf.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
