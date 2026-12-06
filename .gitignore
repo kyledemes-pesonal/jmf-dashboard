@@ -1,5 +1,6 @@
-data-raw/
 node_modules/
+.claude/
 .DS_Store
+data-raw/
 __pycache__/
 *.png

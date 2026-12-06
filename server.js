@@ -1,33 +1,44 @@
-// Zero-dependency static server for Railway (or any Node host). Gzips text responses.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 
 const PORT = process.env.PORT || 3000;
-const ROOT = __dirname;
-const TYPES = {
-  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.csv': 'text/csv; charset=utf-8',
-};
-const PUBLIC = new Set(['index.html', 'assets', 'data']);
 
-http.createServer((req, res) => {
-  let p = decodeURIComponent((req.url || '/').split('?')[0]);
-  if (p === '/') p = '/index.html';
-  const file = path.normalize(path.join(ROOT, p));
-  const first = path.relative(ROOT, file).split(path.sep)[0];
-  if (!file.startsWith(ROOT) || !PUBLIC.has(first)) { res.writeHead(404); return res.end('Not found'); }
-  fs.readFile(file, (err, buf) => {
-    if (err) { res.writeHead(404); return res.end('Not found'); }
-    const type = TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream';
-    const headers = { 'Content-Type': type, 'Cache-Control': 'public, max-age=300' };
-    if (/text|javascript|json|svg/.test(type) && /gzip/.test(req.headers['accept-encoding'] || '')) {
-      headers['Content-Encoding'] = 'gzip';
-      res.writeHead(200, headers);
-      return res.end(zlib.gzipSync(buf));
+// Only these files are served; everything is loaded once at startup and gzipped.
+const FILES = {
+    '/': ['index.html', 'text/html; charset=utf-8'],
+    '/index.html': ['index.html', 'text/html; charset=utf-8'],
+    '/jmf-centre-affiliations.csv': ['jmf-centre-affiliations.csv', 'text/csv; charset=utf-8'],
+};
+
+const cache = {};
+for (const [route, [file, type]] of Object.entries(FILES)) {
+    const raw = fs.readFileSync(path.join(__dirname, file));
+    cache[route] = { type, raw, gz: zlib.gzipSync(raw, { level: 9 }) };
+}
+
+const server = http.createServer((req, res) => {
+    const route = new URL(req.url, 'http://localhost').pathname;
+    const hit = cache[route];
+    if (!hit || (req.method !== 'GET' && req.method !== 'HEAD')) {
+        res.writeHead(404, { 'Content-Type': 'text/plain' });
+        res.end('Not Found');
+        return;
     }
-    res.writeHead(200, headers);
-    res.end(buf);
-  });
-}).listen(PORT, () => console.log('JMF dashboard on http://localhost:' + PORT));
+    const gzip = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+    const body = gzip ? hit.gz : hit.raw;
+    res.writeHead(200, {
+        'Content-Type': hit.type,
+        'Content-Length': body.length,
+        'Cache-Control': 'no-cache',
+        'X-Robots-Tag': 'noindex',
+        'Vary': 'Accept-Encoding',
+        ...(gzip ? { 'Content-Encoding': 'gzip' } : {}),
+    });
+    res.end(req.method === 'HEAD' ? undefined : body);
+});
+
+server.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
