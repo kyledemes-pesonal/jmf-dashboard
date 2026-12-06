@@ -141,7 +141,7 @@ footer { color: var(--ink-3); font-size: 13px; border-top: 1px solid var(--rule)
 
   <section id="overview">
     <h2>The research connected to JMF</h2>
-    <p class="sec-intro">Pick which connections to count. By default the page counts the research JMF supports: papers linked to JMF as a funder, papers whose acknowledgements thank JMF for support, papers from Jeffrey Modell centres, and papers by Foundation staff. Add “Mentions” to include papers that cite the 10 Warning Signs or JMF's reports.</p>
+    <p class="sec-intro">Pick which connections to count. By default the page counts the research JMF supports: papers linked to JMF as a funder, papers whose acknowledgements thank JMF for support, papers from Jeffrey Modell centers, and papers by Foundation staff. Add “Mentions” to include papers that cite the 10 Warning Signs or JMF's reports.</p>
     <div class="filters" id="connFilters"><span class="lbl">Count</span></div>
     <div class="tiles" id="tiles"></div>
     <div class="panel">
@@ -172,7 +172,7 @@ footer { color: var(--ink-3); font-size: 13px; border-top: 1px solid var(--rule)
     <div class="grid2">
       <div class="panel">
         <h3>What papers say when they mention JMF</h3>
-        <p class="sub">Papers whose full text mentions JMF in each context. We read the full text of <span id="readN"></span> papers; a paper can fall under several themes. Centre affiliations have their own section below.</p>
+        <p class="sub">Papers whose full text mentions JMF in each context. We read the full text of <span id="readN"></span> papers; a paper can fall under several themes. Center affiliations have their own section below.</p>
         <div id="themeBars"></div>
       </div>
       <div class="panel">
@@ -186,15 +186,15 @@ footer { color: var(--ink-3); font-size: 13px; border-top: 1px solid var(--rule)
   <section id="centres">
     <h2>The Jeffrey Modell Centers Network</h2>
     <span class="ask">“If a paper puts Jeffrey Modell Center as an affiliation, yes, we can usually assume JMF has supported their work. … a list of these acknowledgements with the year, author, institution, and location would be very helpful.”</span>
-    <p class="sec-intro" id="centreIntro"></p>
-    <div class="panel"><h3>Centres by host institution</h3><p class="sub">Grouped by the institution OpenAlex matched the author's affiliation to</p><div id="hostTable"></div></div>
-    <div class="panel"><h3>Every centre-affiliated author, paper by paper</h3><p class="sub">Search by author, institution, country or year. <a href="jmf-centre-affiliations.csv" download>Download the full list (CSV)</a></p><div id="centreTable"></div></div>
+    <p class="sec-intro" id="centerIntro"></p>
+    <div class="panel"><h3>Centers by host institution</h3><p class="sub">Grouped by the institution OpenAlex matched the author's affiliation to</p><div id="hostTable"></div></div>
+    <div class="panel"><h3>Every center-affiliated author, paper by paper</h3><p class="sub">Search by author, institution, country or year. <a href="jmf-centre-affiliations.csv" download>Download the full list (CSV)</a></p><div id="centerTable"></div></div>
   </section>
 
   <section id="advances">
     <h2>Forty years of advances</h2>
     <span class="ask">“Could OpenAlex help us identify JMF-linked papers that contributed to the discovery of specific defects, the development of new drugs and treatments, or other milestones?”</span>
-    <p class="sec-intro">Three ways into that question, all using JMF-supported papers (funding, acknowledged support, centres and staff): papers the official IUIS classification of inborn errors of immunity cites, papers that name a specific gene defect, and papers on treatments. These are first passes for you to react to. A specialist's eye would sharpen them.</p>
+    <p class="sec-intro">Three ways into that question, all using JMF-supported papers (funding, acknowledged support, centers and staff): papers the official IUIS classification of inborn errors of immunity cites, papers that name a specific gene defect, and papers on treatments. These are first passes for you to react to. A specialist's eye would sharpen them.</p>
     <div class="panel">
       <h3>JMF-supported papers, decade by decade</h3>
       <p class="sub">The most-cited JMF-supported papers from each period</p>
@@ -275,7 +275,7 @@ const YEARS = []; for (let y = 1987; y <= 2026; y++) YEARS.push(y);
 const CONN = {
   F: { label: 'Funding linked in OpenAlex', short: 'Funding', color: 'var(--s1)' },
   K: { label: 'Support acknowledged in full text', short: 'Acknowledged', color: 'var(--s2)' },
-  C: { label: 'Jeffrey Modell centre affiliation', short: 'Centre', color: 'var(--s3)' },
+  C: { label: 'Jeffrey Modell center affiliation', short: 'Center', color: 'var(--s3)' },
   S: { label: 'JMF staff author', short: 'JMF staff', color: 'var(--s4)' },
   M: { label: 'Mentions only', short: 'Mentions', color: 'var(--s0)' },
 };
@@ -451,8 +451,8 @@ renderOverview();
 const MENT = { W: 'Cites the 10 Warning Signs, JMF reports or Centers Network data', E: 'JMF named in an author disclosure only', O: 'Thanks JMF without saying how it helped', U: 'Mentions JMF; full text not read yet' };
 const DEF = {
   F: `Publisher metadata or the paper's full text names JMF as a funder, and OpenAlex links the paper to JMF.`,
-  K: `The acknowledgements thank JMF for support (a grant, fellowship, support for a centre, or sequencing through Jeffrey's Insights), but OpenAlex doesn't link JMF as a funder yet.`,
-  C: `An author lists a Jeffrey Modell Diagnostic and Research Center, or another JMF centre, as an affiliation.`,
+  K: `The acknowledgements thank JMF for support (a grant, fellowship, support for a center, or sequencing through Jeffrey's Insights), but OpenAlex doesn't link JMF as a funder yet.`,
+  C: `An author lists a Jeffrey Modell Diagnostic and Research Center, or another JMF center, as an affiliation.`,
   S: `An author is affiliated with the Foundation itself, for example the Centers Network global reports.`,
   W: `The paper uses or cites the 10 Warning Signs, the global reports or Centers Network data.`,
   E: `JMF appears in a conflict-of-interest statement: the author has JMF support, but not for this paper.`,
@@ -500,7 +500,7 @@ const DEF = {
   drawTheme(counts[0].t.k);
 })();
 
-/* ================= CENTRES ================= */
+/* ================= CENTERS ================= */
 (function () {
   const C = D.centres;
   const works = new Set(C.map(c => c.w)), hosts = new Map();
@@ -511,7 +511,7 @@ const DEF = {
   const hs = [...hosts.values()].sort((a, b) => b.w.size - a.w.size);
   const fundedToo = W.filter(w => w.f.includes('C') && (w.f.includes('F') || w.f.includes('K'))).length;
   const cw = W.filter(w => w.f.includes('C')).length;
-  $('#centreIntro').innerHTML = `OpenAlex finds a Jeffrey Modell centre in the affiliations of <b>${fmt(cw)}</b> papers, from <b>${fmt(new Set(C.map(c => c.au)).size)}</b> authors at <b>${fmt(hs.length)}</b> host institutions in <b>${fmt(new Set(C.map(c => c.cc).filter(Boolean)).size)}</b> countries. ${fmt(fundedToo)} of these papers also show JMF funding or acknowledged support. With your confirmation, OpenAlex can count the rest as JMF-supported too. A list of JMF's centres, with host institutions and start dates, would let us do that precisely.`;
+  $('#centerIntro').innerHTML = `OpenAlex finds a Jeffrey Modell center in the affiliations of <b>${fmt(cw)}</b> papers, from <b>${fmt(new Set(C.map(c => c.au)).size)}</b> authors at <b>${fmt(hs.length)}</b> host institutions in <b>${fmt(new Set(C.map(c => c.cc).filter(Boolean)).size)}</b> countries. ${fmt(fundedToo)} of these papers also show JMF funding or acknowledged support. With your confirmation, OpenAlex can count the rest as JMF-supported too. A list of JMF's centers, with host institutions and start dates, would let us do that precisely.`;
   table($('#hostTable'), [
     { h: 'Host institution', f: h => esc(h.host) },
     { h: 'Country', f: h => esc(cname(h.cc)) },
@@ -521,7 +521,7 @@ const DEF = {
   ], hs, { pageSize: 12, id: 'hosts', search: h => `${h.host} ${cname(h.cc)}`, placeholder: 'Search institutions or countries' });
   const wmap = new Map(W.map(w => [w.id, w]));
   const rows = [...C].sort((a, b) => (b.y || 0) - (a.y || 0));
-  table($('#centreTable'), [
+  table($('#centerTable'), [
     { h: 'Year', f: c => c.y || '–', cls: 'num' },
     { h: 'Author', f: c => esc(c.au) },
     { h: 'Institution', f: c => esc(c.host || '–') + `<span class="q">${esc(c.raw)}</span>` },
@@ -629,8 +629,8 @@ const DEF = {
   const c = D.counts;
   const items = [
     `<b>Where the papers come from.</b> Four OpenAlex searches on 6 December 2026: papers with JMF as a funder (${fmt(c.funded)}), papers with an author at the Foundation's institution record (${fmt(c.authored)}), papers with “Jeffrey Modell” in an author affiliation (${fmt(c.affiliation)}) and papers with “Jeffrey Modell” in their full text (${fmt(c.mention)}). Together: ${fmt(W.length)} papers.`,
-    `<b>Reading the full text.</b> In November we read the sentence that mentions JMF in ${fmt(1253)} papers and sorted each one: funding, centre affiliation, citing the Warning Signs or reports, author disclosure, or a general thank-you. On a hand-checked random sample of 40, the sorting matched a human reader on 37. Papers added since are marked “not read yet”.`,
-    `<b>JMF staff versus centres.</b> OpenAlex sometimes matches a centre affiliation (for example the Israeli centres at Sheba and Safra Children's Hospital) to the Foundation's own institution record. We separate them by the address in the affiliation text: New York addresses with no clinical unit count as Foundation staff.`,
+    `<b>Reading the full text.</b> In November we read the sentence that mentions JMF in ${fmt(1253)} papers and sorted each one: funding, center affiliation, citing the Warning Signs or reports, author disclosure, or a general thank-you. On a hand-checked random sample of 40, the sorting matched a human reader on 37. Papers added since are marked “not read yet”.`,
+    `<b>JMF staff versus centers.</b> OpenAlex sometimes matches a center affiliation (for example the Israeli centers at Sheba and Safra Children's Hospital) to the Foundation's own institution record. We separate them by the address in the affiliation text: New York addresses with no clinical unit count as Foundation staff.`,
     `<b>Funding landscape.</b> The field is OpenAlex topic “Immunodeficiency and Autoimmune Disorders”, using each paper's main topic. NIH counts once however many institutes a paper names. Funder types come from ROR, corrected by hand where ROR calls public agencies nonprofits (JSPS, DFG, AMED, Instituto de Salud Carlos III). One Australian horticulture funder that appears through a name-matching error is left out.`,
     `<b>Advances.</b> “Cited by the IUIS classification” uses the reference lists OpenAlex holds for the committee's papers, which are incomplete. Gene defects, new defect reports and treatments are matched on paper titles, so they show where to look rather than a final list.`,
     `<b>What JMF's own grant list would add.</b> OpenAlex has no JMF grant records yet. A list of grants, even just IDs, titles, recipients and years, would link papers to specific JMF programmes, add the grants that acknowledgements name only by programme, and correct the publisher metadata that attaches other funders' grant numbers to JMF.`,
