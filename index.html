@@ -48,8 +48,9 @@ h1 { font: 600 clamp(28px, 4.4vw, 42px)/1.1 var(--f-display); margin: 8px 0 12px
 nav.sections { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); margin-bottom: 8px; }
 nav.sections .inner { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 nav.sections a { flex: none; padding: 12px 12px 10px; font: 600 14px/1 var(--f-display); color: var(--ink-2); text-decoration: none; border-bottom: 2px solid transparent; }
-nav.sections a:hover, nav.sections a.on { color: var(--ink); border-bottom-color: var(--accent); }
-section { padding-block: 32px 8px; scroll-margin-top: 48px; }
+nav.sections a:hover { color: var(--ink); }
+nav.sections a[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+section { padding-block: 28px 8px; }
 h2 { font: 600 clamp(22px, 3vw, 28px)/1.2 var(--f-display); margin: 0 0 6px; text-wrap: balance; }
 h3 { font: 600 17px/1.3 var(--f-display); margin: 0 0 4px; text-wrap: balance; }
 .sec-intro { max-width: 72ch; color: var(--ink-2); margin: 0 0 18px; }
@@ -59,6 +60,7 @@ h3 { font: 600 17px/1.3 var(--f-display); margin: 0 0 4px; text-wrap: balance; }
 .panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px 18px; min-width: 0; }
 .panel + .panel, .grid2 + .panel, .panel + .grid2, .tiles + .panel { margin-top: 16px; }
 .panel .sub { font-size: 13px; color: var(--ink-3); margin: 0 0 12px; }
+.grid2 > .panel { margin-top: 0; }
 @media (max-width: 760px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
 
 /* filter chips */
@@ -135,11 +137,11 @@ footer { color: var(--ink-3); font-size: 13px; border-top: 1px solid var(--rule)
     <h1>Jeffrey Modell Foundation in OpenAlex</h1>
     <p class="lede">Every paper in OpenAlex that connects to the Jeffrey Modell Foundation: the work JMF funds, the work of the Jeffrey Modell Centers Network, and the much larger body of research that uses the 10 Warning Signs and the Centers Network reports. Built from OpenAlex's open data and our own reading of the papers' full text.</p>
   </header>
-  <nav class="sections" aria-label="Sections"><div class="inner">
-    <a href="#overview">Overview</a><a href="#connections">How JMF shows up</a><a href="#centres">Centers Network</a><a href="#advances">40 years of advances</a><a href="#landscape">Funding landscape</a><a href="#about">About the data</a>
+  <nav class="sections" aria-label="Sections"><div class="inner" role="tablist">
+    <a href="#overview">Overview</a><a href="#connections">How JMF shows up</a><a href="#centers">Centers Network</a><a href="#advances">40 years of advances</a><a href="#landscape">Funding landscape</a><a href="#about">About the data</a>
   </div></nav>
 
-  <section id="overview">
+  <section id="overview" role="tabpanel">
     <h2>The research connected to JMF</h2>
     <p class="sec-intro">Pick which connections to count. By default the page counts the research JMF supports: papers linked to JMF as a funder, papers whose acknowledgements thank JMF for support, papers from Jeffrey Modell centers, and papers by Foundation staff. Add “Mentions” to include papers that cite the 10 Warning Signs or JMF's reports.</p>
     <div class="filters" id="connFilters"><span class="lbl">Count</span></div>
@@ -164,7 +166,7 @@ footer { color: var(--ink-3); font-size: 13px; border-top: 1px solid var(--rule)
     </div>
   </section>
 
-  <section id="connections">
+  <section id="connections" role="tabpanel">
     <h2>How JMF shows up in the literature</h2>
     <span class="ask">“Could we see a breakdown of publications by how they're connected to JMF, including authorship, affiliation, funding, the acknowledgements, and mentions?”</span>
     <p class="sec-intro">A paper can connect to JMF in more than one way, so the rows below overlap. The first four rows are JMF-supported research. The last four only mention JMF.</p>
@@ -183,7 +185,7 @@ footer { color: var(--ink-3); font-size: 13px; border-top: 1px solid var(--rule)
     </div>
   </section>
 
-  <section id="centres">
+  <section id="centers" role="tabpanel">
     <h2>The Jeffrey Modell Centers Network</h2>
     <span class="ask">“If a paper puts Jeffrey Modell Center as an affiliation, yes, we can usually assume JMF has supported their work. … a list of these acknowledgements with the year, author, institution, and location would be very helpful.”</span>
     <p class="sec-intro" id="centerIntro"></p>
@@ -191,7 +193,7 @@ footer { color: var(--ink-3); font-size: 13px; border-top: 1px solid var(--rule)
     <div class="panel"><h3>Every center-affiliated author, paper by paper</h3><p class="sub">Search by author, institution, country or year. <a href="jmf-centre-affiliations.csv" download>Download the full list (CSV)</a></p><div id="centerTable"></div></div>
   </section>
 
-  <section id="advances">
+  <section id="advances" role="tabpanel">
     <h2>Forty years of advances</h2>
     <span class="ask">“Could OpenAlex help us identify JMF-linked papers that contributed to the discovery of specific defects, the development of new drugs and treatments, or other milestones?”</span>
     <p class="sec-intro">Three ways into that question, all using JMF-supported papers (funding, acknowledged support, centers and staff): papers the official IUIS classification of inborn errors of immunity cites, papers that name a specific gene defect, and papers on treatments. These are first passes for you to react to. A specialist's eye would sharpen them.</p>
@@ -220,7 +222,7 @@ footer { color: var(--ink-3); font-size: 13px; border-top: 1px solid var(--rule)
     </div>
   </section>
 
-  <section id="landscape">
+  <section id="landscape" role="tabpanel">
     <h2>The funding landscape for inborn errors of immunity</h2>
     <span class="ask">“Can you share the top 10 funders and their publication counts so we can see how close the rankings are?”</span>
     <p class="sec-intro">The field here is every paper whose main topic in OpenAlex is “Immunodeficiency and Autoimmune Disorders” (<span id="fieldN"></span> papers, <span id="fieldFundedN"></span> of them with a funder acknowledged). Counts are papers that acknowledge each funder. NIH counts every NIH institute once.</p>
@@ -250,7 +252,7 @@ footer { color: var(--ink-3); font-size: 13px; border-top: 1px solid var(--rule)
     </div>
   </section>
 
-  <section id="about">
+  <section id="about" role="tabpanel">
     <h2>About the data</h2>
     <ul class="method" id="methods"></ul>
   </section>
@@ -638,13 +640,31 @@ const DEF = {
   $('#methods').innerHTML = items.map(i => `<li>${i}</li>`).join('');
 })();
 
-/* sticky nav highlight */
-const links = [...document.querySelectorAll('nav.sections a')];
-const secs = links.map(a => document.querySelector(a.getAttribute('href')));
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-  secs.forEach(s => s && io.observe(s));
+/* tabs: one section at a time; the hash picks the tab so links can point at one */
+const tabs = [...document.querySelectorAll('nav.sections a')];
+const panels = tabs.map(t => document.getElementById(t.getAttribute('href').slice(1)));
+const ALIAS = { centres: 'centers' };
+const head = document.querySelector('header.top');
+function show(id, fromClick) {
+  id = ALIAS[id] || id;
+  if (!panels.some(p => p.id === id)) id = 'overview';
+  tabs.forEach((t, i) => { const on = panels[i].id === id; t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[i].hidden = !on; });
+  hideTip();
+  if (fromClick) {
+    try { history.replaceState(null, '', '#' + id); } catch (e) { /* preview frames may refuse */ }
+    const y0 = head.offsetTop + head.offsetHeight;
+    if (window.scrollY > y0) window.scrollTo(0, y0);
+  }
 }
+tabs.forEach((t, i) => {
+  t.addEventListener('click', e => { e.preventDefault(); show(panels[i].id, true); });
+  t.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+    e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click();
+  });
+});
+window.addEventListener('hashchange', () => show(location.hash.slice(1), false));
+show((location.hash || '#overview').slice(1), false);
 })();
 </script>
 
